@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+.msgInCont {
+  grid-template-columns: auto 40px 40px;
+}
