@@ -1,15 +1,15 @@
 import MicNoneIcon from "@mui/icons-material/MicNone";
 import SendRoundedIcon from "@mui/icons-material/SendRounded";
 import useAi from "../hooks/useAi";
-import { useContext, useEffect, useRef } from "react";
-import { ChatContext } from "../context/ChatContextProvider";
+import { useState } from "react";
 
 export default function InputBar() {
-  const askAi = useAi();
-  const inputRef = useRef();
+  const [status, askAi] = useAi();
+  const [text, setText] = useState("");
   const send = () => {
-    askAi(inputRef.current.value);
-    inputRef.current.value = "";
+    if (!status || !text) return;
+    askAi(text);
+    setText("");
   };
   return (
     <div className="fixed bottom-[20px] w-[100%]">
@@ -18,12 +18,18 @@ export default function InputBar() {
           type="text"
           placeholder="Type here"
           className="input input-ghost w-full h-full focus:outline-none focus:ring-0 text-primary"
-          ref={inputRef}
+          value={text}
+          onInput={(e) => setText(e.target.value)}
         />
         <button className="btn btn-circle btn-ghost">
           <MicNoneIcon />
         </button>
-        <button className="btn btn-circle btn-primary" onClick={send}>
+        <button
+          className={`btn btn-circle btn-primary ${
+            !text.length || !status ? "btn-disabled" : ""
+          }`}
+          onClick={send}
+        >
           <SendRoundedIcon />
         </button>
       </div>
